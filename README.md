@@ -33,3 +33,13 @@
 | `fix:` | 오류 수정 |
 | `docs:` | 문서 수정 |
 | `chore:` | 설정 등 기타 작업 |
+
+## 배포 방법
+
+1. `main` 브랜치에 변경 사항을 커밋하고 Push합니다.
+2. Settings → Pages에서 Source를 `Deploy from a branch`, 브랜치를 `main` / `(root)`로 설정했습니다.
+3. Push 후 1~2분 뒤 사이트에 반영됩니다.
+
+## 라이선스
+
+MIT License
