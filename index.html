@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이연훈 포트폴리오</title>
+<meta name="description" content="카드·금융 IT 서비스 기획자 이연훈의 GitHub 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a working planner's honest, tidy record of work and study
+   IDEA a GitHub contribution graph: small steady squares that add up
+   PICTURE cartoon avatar beside the name, wide activity grid beneath
+   COLOUR white ground, black ink, cobalt #1240e0 strip and cells, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk for Latin and numbers + Noto Sans KR for Korean text
+   LAYOUT laptop: text left, avatar right, grid full width under both; phone: avatar, name, grid stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);
+--ink:light-dark(#0b0d14,#eef1fb);
+--soft:light-dark(#4a5064,#a9b0c6);
+--line:light-dark(#dfe3ef,#1e2438);
+--zone:light-dark(#eef2ff,#11172a);
+--blue:light-dark(#1240e0,#5b80ff);
+--blue-ink:light-dark(#ffffff,#0a0d18);
+--c0:light-dark(#eef1f6,#151b2e);
+--c1:light-dark(#c7d3fb,#1d2f6e);
+--c2:light-dark(#8aa3f5,#2a49b8);
+--c3:light-dark(#4a6cec,#4067f0);
+--c4:light-dark(#1240e0,#7d9bff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:var(--blue-ink)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:56px}
+nav .logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:15px;opacity:.88}
+nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+header{padding-block:clamp(40px,6vw,72px) clamp(28px,4vw,48px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.avatar{width:clamp(180px,22vw,240px);aspect-ratio:240/260;display:block}
+.role{margin:0 0 12px;font-size:16px;color:var(--blue);font-weight:700}
+h1{margin:0;font-size:clamp(36px,6vw,56px);line-height:1.1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.lead{margin:20px 0 0;max-width:620px;font-size:17px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--blue)}
+.btn.main{background:var(--blue);color:var(--blue-ink)}
+.btn.sub{color:var(--blue)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,nav a:focus-visible,.card a:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.graph{margin-top:clamp(32px,5vw,48px);padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.graph-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:16px}
+.graph-top h2{margin:0;font-size:17px;font-weight:700}
+.graph-top p{margin:0;font-size:14px;color:var(--soft)}
+.grid-box{overflow-x:auto;padding-bottom:4px}
+.cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;width:max-content;min-width:100%}
+.cells i{display:block;width:clamp(10px,1.45vw,15px);aspect-ratio:1;border-radius:3px;background:var(--c0)}
+.cells i[data-l="1"]{background:var(--c1)}
+.cells i[data-l="2"]{background:var(--c2)}
+.cells i[data-l="3"]{background:var(--c3)}
+.cells i[data-l="4"]{background:var(--c4)}
+.legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:12px;font-size:13px;color:var(--soft)}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+section{padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+section.zone{background:var(--zone);border-top:0}
+h2.sec{margin:0 0 8px;font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.sec-desc{margin:0 0 28px;color:var(--soft)}
+h3.sub{margin:36px 0 16px;font-size:19px;font-weight:700}
+.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.about p{margin:0 0 14px}
+.facts{margin:0;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--soft);flex:none;white-space:nowrap}
+.facts dd{margin:0;font-weight:500;text-align:right}
+.timeline{list-style:none;margin:24px 0 0;padding:0;border-left:2px solid var(--line)}
+.timeline>li{position:relative;padding:0 0 28px 28px}
+.timeline>li:last-child{padding-bottom:0}
+.timeline>li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:4px;background:var(--blue)}
+.timeline>li.past::before{background:var(--c2)}
+.when{font-family:"Space Grotesk",sans-serif;font-size:15px;font-weight:600;color:var(--blue);white-space:nowrap}
+.timeline h3{margin:2px 0 2px;font-size:19px;font-weight:700}
+.timeline .pos{margin:0 0 8px;color:var(--soft);font-size:15px}
+.timeline ul{margin:0;padding-left:18px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.card h3{margin:0;font-size:18px;font-weight:700}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.card .meta{font-size:14px;color:var(--soft)}
+.card ul{margin:0;padding-left:18px;font-size:15px;flex:1}
+.nums{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 0;border-block:1px solid var(--line)}
+.nums div{display:flex;flex-direction:column}
+.nums b{font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.2;color:var(--blue);white-space:nowrap}
+.nums span{font-size:13px;color:var(--soft)}
+.tag{align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:500;background:var(--zone);color:var(--blue);border:1px solid var(--line)}
+.tech{display:flex;flex-wrap:wrap;gap:6px}
+.tech span{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--c0);color:var(--soft)}
+.card a.repo{font-size:15px;font-weight:700;color:var(--blue);text-decoration:none;margin-top:4px}
+.card a.repo:hover{text-decoration:underline;text-underline-offset:4px}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:28px;border-radius:12px;background:var(--blue);color:var(--blue-ink)}
+.contact h2{margin:0 0 6px;font-size:clamp(22px,3vw,28px);font-weight:800}
+.contact p{margin:0;opacity:.9}
+.contact .btn{border-color:var(--blue-ink);color:var(--blue-ink)}
+footer{padding-block:28px;text-align:center;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.avatar{order:-1;width:160px}nav ul{gap:4px 14px}nav ul a{font-size:14px}.graph{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.cells i{animation:pop .5s ease-out both;animation-delay:calc(var(--d) * 6ms)}@keyframes pop{from{opacity:0;transform:scale(.4)}}}
+</style>
+</head>
+<body>
+
+<nav aria-label="주요 메뉴">
+  <div class="wrap">
+    <a class="logo" href="#top">LEE YEONHUN</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="role">IT 서비스 기획자 · 서울사이버대학교 AI학과</p>
+        <h1>안녕하세요,<br>이연훈입니다.</h1>
+        <p class="lead">카드·금융 분야의 모바일 앱과 업무 시스템을 기획하고 있습니다. 현업의 요구를 화면과 문서로 정리하는 일을 해 왔고, 지금은 AI를 공부하며 기획의 폭을 넓히고 있습니다.</p>
+        <div class="btns">
+          <a class="btn main" id="gh-profile" href="https://github.com/" target="_blank" rel="noopener">GitHub 프로필 보기 ↗</a>
+          <a class="btn sub" href="#projects">주요 프로젝트</a>
+        </div>
+      </div>
+      <svg class="avatar" viewBox="0 0 240 260" role="img" aria-label="이연훈 캐릭터 일러스트">
+        <defs><clipPath id="av"><rect x="0" y="0" width="240" height="260" rx="28"/></clipPath></defs>
+        <g clip-path="url(#av)">
+          <rect width="240" height="260" fill="#dce6f7"/>
+          <circle cx="200" cy="40" r="60" fill="#e8eefb"/>
+          <path d="M22 262 C28 212 70 194 120 192 C170 194 212 212 218 262 Z" fill="#ebe3d4"/>
+          <path d="M60 230 C80 222 100 220 120 222" stroke="#ddd3c1" stroke-width="2" fill="none"/>
+          <path d="M101 158 L101 194 Q120 208 139 194 L139 158 Z" fill="#eebfa3"/>
+          <path d="M101 182 Q120 194 139 182 L139 192 Q120 204 101 192 Z" fill="#e2ad90"/>
+          <path d="M96 190 L120 226 L106 238 L80 202 Z" fill="#f5efe4" stroke="#d9cfbd" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M144 190 L120 226 L134 238 L160 202 Z" fill="#f5efe4" stroke="#d9cfbd" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="120" y1="226" x2="120" y2="262" stroke="#d9cfbd" stroke-width="2"/>
+          <circle cx="120" cy="244" r="3.5" fill="#f8f4ec" stroke="#cfc4b0" stroke-width="1.5"/>
+          <ellipse cx="66" cy="122" rx="11" ry="16" fill="#f2c9ae"/>
+          <ellipse cx="174" cy="122" rx="11" ry="16" fill="#f2c9ae"/>
+          <ellipse cx="67" cy="123" rx="5" ry="8" fill="#e5ad92"/>
+          <ellipse cx="173" cy="123" rx="5" ry="8" fill="#e5ad92"/>
+          <path d="M68 98 C68 58 172 58 172 98 L172 128 C172 166 146 182 120 182 C94 182 68 166 68 128 Z" fill="#f8dcc8"/>
+          <path d="M60 120 C48 84 56 46 96 34 C118 26 152 26 170 42 C188 58 190 92 180 120 C177 108 173 98 168 92 C156 86 146 74 138 60 C134 76 112 88 92 90 C82 98 70 108 60 120 Z" fill="#241c19"/>
+          <path d="M60 120 C54 106 56 92 64 84 C62 98 64 108 70 116 Z" fill="#241c19"/>
+          <path d="M180 120 C186 106 186 92 178 84 C180 98 178 108 172 116 Z" fill="#241c19"/>
+          <path d="M92 52 C108 40 130 38 146 46" stroke="#43372f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M140 62 C152 58 164 64 170 76" stroke="#43372f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M78 72 C84 64 92 60 100 60" stroke="#43372f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M86 103 L111 110" stroke="#2b211d" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M154 103 L129 110" stroke="#2b211d" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="99" cy="123" rx="6.5" ry="5" fill="#241b17"/>
+          <ellipse cx="141" cy="123" rx="6.5" ry="5" fill="#241b17"/>
+          <circle cx="101.5" cy="119.5" r="2" fill="#fff"/>
+          <circle cx="143.5" cy="119.5" r="2" fill="#fff"/>
+          <path d="M119 128 Q114 142 119 146 Q124 147 127 144" stroke="#d79f86" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M103 153 Q120 175 137 153 Z" fill="#7a2e26" stroke="#5e211b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M106 154 Q120 159 134 154 L132 158 Q120 162 108 158 Z" fill="#fff"/>
+          <path d="M168 262 L176 216 Q180 198 194 194 L214 202 Q206 216 204 234 L200 262 Z" fill="#ebe3d4" stroke="#d9cfbd" stroke-width="2"/>
+          <path d="M190 198 L200 152 L222 156 L214 202 Z" fill="#f2c9ae"/>
+          <rect x="192" y="118" width="36" height="40" rx="13" fill="#f8dcc8" stroke="#e2ad90" stroke-width="2"/>
+          <path d="M201 124 L201 138 M210 122 L210 138 M219 124 L219 138" stroke="#e2ad90" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M193 142 Q206 151 222 146" stroke="#e2ad90" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M184 112 L176 100 M206 106 L206 92 M226 110 L234 99" stroke="#1240e0" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="graph" aria-label="학습 기록 그래프">
+      <div class="graph-top">
+        <h2>매주 조금씩 쌓아 가는 기록</h2>
+        <p>GitHub 잔디처럼, 한 칸 한 칸이 일하고 공부한 하루입니다.</p>
+      </div>
+      <div class="grid-box"><div class="cells" id="cells"></div></div>
+      <div class="legend">적음 <i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i> 많음</div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="zone">
+  <div class="wrap about">
+    <div>
+      <h2 class="sec">About Me</h2>
+      <p>IT 솔루션 기업에서 카드·금융 IT 서비스 기획을 맡고 있습니다. 카드사의 대형 SI 프로젝트에서 요구사항 분석부터 화면설계, 통합테스트까지 기획 공정을 담당했습니다.</p>
+      <p>자체 앱 서비스를 직접 기획하고 운영하면서, 사용자의 목소리를 듣고 숫자로 확인하는 습관이 생겼습니다. 지금은 서울사이버대학교 AI학과에서 AI와 데이터를 공부하며, 이 경험을 서비스 기획에 연결하려고 합니다.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>이름</dt><dd>이연훈</dd></div>
+      <div><dt>직무</dt><dd>IT 서비스 기획</dd></div>
+      <div><dt>경력</dt><dd>IT 기획 5년+</dd></div>
+      <div><dt>분야</dt><dd>카드 · 금융</dd></div>
+      <div><dt>학업</dt><dd>서울사이버대학교 AI학과</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="sec">Experience</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">2021.05 – 현재</span>
+        <h3>IT 솔루션 기업 (카드·금융 SI)</h3>
+        <p class="pos">서비스 기획 · 대리 입사 후 과장 승진, 서비스팀 팀장</p>
+        <ul>
+          <li>카드·금융 SI 프로젝트 기획 수행 및 제안서 작성 (5건 이상)</li>
+          <li>자체 모바일 앱 서비스 기획, PM, 운영 총괄</li>
+          <li>카드사 오픈이노베이션 프로그램 참여 및 혁신기업 선정</li>
+          <li>회사·솔루션 소개서 제작, 정부 지원 과제 계획서 작성, 팀 채용 담당</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects" class="zone">
+  <div class="wrap">
+    <h2 class="sec">Projects</h2>
+    <div class="cards" id="work-list" style="margin-top:24px"></div>
+    <h3 class="sub">GitHub 강의 실습</h3>
+    <div class="cards" id="study-list"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="sec">Skills</h2>
+    <p class="sec-desc">실무에서 쓰는 역량과 지금 공부하고 있는 기술입니다.</p>
+    <div class="skill-grid" id="skills-list"></div>
+  </div>
+</section>
+
+<section id="education" class="zone">
+  <div class="wrap">
+    <h2 class="sec">Education</h2>
+    <p class="sec-desc">학업과 수강 중인 강의입니다.</p>
+    <div class="edu">
+      <div class="card">
+        <span class="tag">재학 중</span>
+        <h3>서울사이버대학교 AI학과</h3>
+        <p>2025년부터 AI와 데이터 분석을 공부하고 있습니다. GitHub 포트폴리오 강의를 함께 수강 중입니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">졸업</span>
+        <h3>대학원 석사</h3>
+        <p>금융 분야를 전공했습니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">졸업</span>
+        <h3>학사</h3>
+        <p>신문방송학(광고)과 컴퓨터공학을 전공했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Contact</h2>
+        <p>프로젝트와 학습 기록은 GitHub에서 확인하실 수 있습니다.</p>
+      </div>
+      <a class="btn" id="gh-contact" href="https://github.com/" target="_blank" rel="noopener">GitHub 바로가기 ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 이연훈 · GitHub Portfolio</footer>
+
+<script>
+{
+  /* ▼ 본인 GitHub 아이디로 바꿔 주세요. 버튼과 저장소 링크에 모두 반영됩니다. */
+  const GITHUB_ID = 'yh-plan';
+  const gh = 'https://github.com/' + GITHUB_ID;
+
+  const work = [
+    {name:'가맹점 영업관리 모바일 앱 구축', client:'대형 카드사', when:'2024.12 – 2025.09 · 10개월',
+     nums:[['350M/M','프로젝트 규모'],['70%','담당 화면 비중'],['0건','오픈 후 기획 결함']],
+     does:['제안서 작성부터 참여해 수주에 기여','홈, 실적관리, KPI, 타겟마케팅, 일정관리 화면 기획','프로젝트 중반부터 기획 PL 역할 대행'],
+     tech:['요구사항정의서','IA','화면설계서','Figma','JIRA']},
+    {name:'카드 비대면 발급 시스템 고도화', client:'카드사', when:'2025.10 – 2026.03 · 6개월',
+     nums:[['70M/M','프로젝트 규모'],['6개월','기획 리커버리 후 오픈']],
+     does:['지연된 기획 공정에 중도 투입해 일정 회복','중간저장, 간편 본인인증, 알림톡 등 사용 편의 기능 기획','관리자 화면 신규 기획, 통합테스트 총괄'],
+     tech:['IA','화면설계서','통합테스트']},
+    {name:'카드 모집인 영업지원 앱', client:'자체 서비스 (카드사 제휴)', when:'2022.04 – 2023.10 · 개발 6개월 + 운영',
+     nums:[['800명','누적 가입자'],['4.2+','앱 평점'],['0건','SLA 미달']],
+     does:['앱과 PC 화면 전체를 단독 기획','결제, 본인인증, 앱 심사 등 서비스 오픈 준비','이벤트 기획과 고객센터 운영 총괄'],
+     tech:['WBS','ERD','Figma','Notion']},
+    {name:'영업지원 앱 리뉴얼', client:'자체 서비스', when:'2023.07 – 2024.06 · 기획부터 운영까지',
+     nums:[['40%+','가입자 증가'],['2배','일 방문자']],
+     does:['사용자 설문, 현장 미팅, 경쟁 서비스 분석','리뉴얼 보고서 작성 후 화면 재기획','오픈 일정 준수, 안정적 운영'],
+     tech:['시장조사','서비스 기획','WBS']},
+    {name:'카드사 오픈이노베이션 프로그램', client:'대형 카드사', when:'2021.06 – 2021.09 · 4개월',
+     nums:[['선정','혁신기업']],
+     does:['심사 자료와 1·2차 발표 자료 제작','최종 발표까지 직접 진행','선정 후 솔루션 납품으로 연결'],
+     tech:['발표','PPT','영상 제작']}
+  ];
+
+  /* ▼ repo 값은 실제 저장소 이름으로 바꿔 주세요. */
+  const study = [
+    {name:'GitHub 포트폴리오 페이지', desc:'지금 보고 계신 페이지입니다. HTML과 CSS로 만들고 GitHub Pages로 배포했습니다.', tech:['HTML','CSS','GitHub Pages'], repo:'portfolio'},
+    {name:'프로필 README', desc:'GitHub 프로필 첫 화면의 자기소개를 Markdown으로 작성했습니다.', tech:['Markdown'], repo:GITHUB_ID},
+    {name:'레포지토리 운영 보고서', desc:'GitHub 저장소 운영에서 자주 생기는 문제와 해결 방법을 정리했습니다.', tech:['Git','보고서'], repo:'github-report'}
+  ];
+
+  const skills = [
+    {name:'서비스 기획', items:['요구사항 분석','IA · 메뉴구조도','화면설계서','UI 가이드','통합테스트 시나리오','제안서']},
+    {name:'프로젝트 관리', items:['WBS · 일정관리','기획 PL','서비스 운영','고객센터 운영']},
+    {name:'도구', items:['Figma','JIRA','Notion','PowerPoint','Excel','VS Code']},
+    {name:'개발 기초', items:['HTML','CSS','jQuery','SQL']},
+    {name:'학습 중', items:['Python','AI · 머신러닝','Git & GitHub']}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const chips = a => `<div class="tech">${a.map(t => `<span>${esc(t)}</span>`).join('')}</div>`;
+
+  document.getElementById('gh-profile').href = gh;
+  document.getElementById('gh-contact').href = gh;
+
+  document.getElementById('work-list').innerHTML = work.map(p => `
+    <div class="card">
+      <span class="tag">${esc(p.client)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p class="meta">${esc(p.when)}</p>
+      <div class="nums">${p.nums.map(n => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
+      <ul>${p.does.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+      ${chips(p.tech)}
+    </div>`).join('');
+
+  document.getElementById('study-list').innerHTML = study.map(p => `
+    <div class="card">
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.desc)}</p>
+      ${chips(p.tech)}
+      <a class="repo" href="${esc(gh + '/' + p.repo)}" target="_blank" rel="noopener">저장소 보기 ↗</a>
+    </div>`).join('');
+
+  document.getElementById('skills-list').innerHTML = skills.map(s => `
+    <div class="card">
+      <h3>${esc(s.name)}</h3>
+      ${chips(s.items)}
+    </div>`).join('');
+
+  /* 잔디 그래프: 26주 x 7일, 뒤로 갈수록 기록이 진해지도록 표현한 장식용 그림 */
+  let seed = 20260906;
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const weeks = 26, cells = [];
+  for (let w = 0; w < weeks; w++) {
+    for (let d = 0; d < 7; d++) {
+      const r = rand() + (w / (weeks - 1)) * 0.9 - (d === 0 || d === 6 ? 0.25 : 0);
+      const lv = r < 0.45 ? 0 : r < 0.75 ? 1 : r < 1.05 ? 2 : r < 1.35 ? 3 : 4;
+      cells.push(`<i data-l="${lv}" style="--d:${w * 7 + d}"></i>`);
+    }
+  }
+  document.getElementById('cells').innerHTML = cells.join('');
+}
+</script>
+</body>
+</html>
